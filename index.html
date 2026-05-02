@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>婚礼闯关</title>
+<meta property="og:title" content="婚礼闯关">
+<meta property="og:description" content="新郎闯关挑战！红包雨、答题、猜新娘、摆pose、比划猜词、找婚鞋">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://luna.kagura-agent.com/wedding-game/">
+<meta property="og:image" content="https://luna.kagura-agent.com/wedding-game/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta itemprop="name" content="婚礼闯关">
+<meta itemprop="description" content="新郎闯关挑战！红包雨、答题、猜新娘、摆pose、比划猜词、找婚鞋">
+<meta itemprop="image" content="https://luna.kagura-agent.com/wedding-game/og.png">
+<meta name="description" content="新郎闯关挑战！红包雨、答题、猜新娘、摆pose、比划猜词、找婚鞋">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-snap-type:y mandatory;overflow-y:scroll;overflow-x:hidden;touch-action:pan-y}
+body{font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif;font-weight:900;background:#CC0000}
+.s{height:100vh;width:100vw;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;position:relative;background:#CC0000;color:#fff;overflow:hidden}
+.s.gold{background:#FFD700;color:#CC0000}
+
+/* Finale hearts */
+@keyframes float-up{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-80vh) scale(0.5);opacity:0}}
+@keyframes sparkle{0%,100%{opacity:0.3}50%{opacity:1}}
+#finale .heart{position:absolute;bottom:-20px;font-size:24px;color:#CC0000;animation:float-up 4s ease-out infinite;pointer-events:none}
+#finale .sparkle{position:absolute;width:6px;height:6px;background:#fff;border-radius:50%;animation:sparkle 1.5s ease-in-out infinite;pointer-events:none}
+@keyframes rg-countdown{from{stroke-dashoffset:0}to{stroke-dashoffset:138}}
+.v{writing-mode:vertical-rl;text-orientation:upright;line-height:1}
+.main{font-size:min(30vw,35vh)}
+.sub{font-size:min(6vw,5vh);position:absolute;left:10vw;color:rgba(255,255,255,.7);writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.3em}
+.q{font-size:min(18vw,15vh);text-align:center;padding:0 5vw;line-height:1.3}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:70vw;max-width:400px;margin-top:3vh}
+.grid div{aspect-ratio:1;background:rgba(255,255,255,.15);border-radius:4px}
+.pose-img{width:100%;height:100%;object-fit:contain}
+.ans-btn{position:absolute;bottom:12vh;font-size:min(4vw,3vh);opacity:.5;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:2px}
+.ans{position:absolute;bottom:12vh;font-size:min(5vw,4vh);color:#FFD700;text-align:center;width:80%;left:10%}
+#timer-wrap{position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#timer-ring{position:absolute;width:70vmin;height:70vmin}
+#timer-ring circle{fill:none;stroke-width:4;stroke-linecap:round}
+#timer-ring .bg{stroke:rgba(255,255,255,.15)}
+#timer-ring .fg{stroke:#FFD700;stroke-dasharray:1005;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear;transform:rotate(-90deg);transform-origin:center}
+#timer{font-size:25vw;cursor:pointer;user-select:none;transition:font-size .3s}
+#timer.big{font-size:35vw}
+.dots{position:fixed;right:8px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;z-index:10}
+.dots span{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.25)}
+.dots span.active{background:rgba(255,255,255,.8);height:12px;border-radius:2px}
+
+/* Red envelope rain */
+.hongbao-rain{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;overflow:hidden;contain:strict;z-index:1}
+.hongbao{position:absolute;width:36px;height:48px;background:linear-gradient(180deg,#FF4444 0%,#CC0000 40%,#AA0000 100%);border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.2);animation:fall linear infinite}
+.hongbao::before{content:'囍';position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#FFD700;font-weight:900}
+.hongbao::after{content:'';position:absolute;top:8px;left:50%;transform:translateX(-50%);width:14px;height:6px;background:#AA0000;border-radius:0 0 3px 3px}
+@keyframes fall{0%{top:-60px}100%{top:calc(100vh - 48px)}}
+@media (orientation:landscape){
+.v{writing-mode:horizontal-tb;text-orientation:mixed}
+.main{font-size:min(20vw,40vh)}
+.sub{font-size:min(4vw,5vh);position:static;writing-mode:horizontal-tb;text-orientation:mixed;margin-top:2vh;letter-spacing:.1em}
+.q{font-size:min(8vw,16vh)}
+.pose-img{object-fit:contain;max-height:90vh;width:auto;max-width:90vw}
+#ch-word{font-size:min(20vw,38vh)!important;writing-mode:horizontal-tb!important}
+#timer{font-size:min(20vw,40vh)}
+#timer.big{font-size:min(28vw,50vh)}
+}
+</style>
+</head>
+<body>
+
+<div class="s" id="hongbao-slide"><span class="v main">红包雨</span><span class="sub">不管多少不管大小只看诚意</span><div class="hongbao-rain" id="rain"></div></div>
+<div class="s"><span class="v main">新郎答题</span><span class="sub">答错深蹲十个</span></div>
+<div class="s"><p class="q">第一次约会在哪里？</p><p class="ans-btn" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">10个深蹲解锁答案</p><p class="ans" style="display:none">玖泉里烤肉店</p></div>
+<div class="s"><p class="q">第一次约会紧张到蹭车，蹭了哪个部位？</p><p class="ans-btn" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">10个深蹲解锁答案</p><p class="ans" style="display:none">前保险杠</p></div>
+<div class="s"><p class="q">初吻是哪天？和谁？</p><p class="ans-btn" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">10个深蹲解锁答案</p><p class="ans" style="display:none">10/15 当然是和老婆啊</p></div>
+<div class="s"><p class="q">新娘王者荣耀的段位？</p><p class="ans-btn" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">10个深蹲解锁答案</p><p class="ans" style="display:none">新娘玩的是英雄联盟！</p></div>
+<div class="s"><p class="q">新娘英雄联盟最强角色和最高排名？</p><p class="ans-btn" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">10个深蹲解锁答案</p><p class="ans" style="display:none">萨勒芬妮 苏州市第124名</p></div>
+<div class="s"><p class="q">新娘一顿能吃几碗饭？</p><p class="ans-btn" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">10个深蹲解锁答案</p><p class="ans" style="display:none">吃多少都是小半碗 剩下都是我的</p></div>
+<div class="s"><p class="q">你俩谁更抠门？</p><p class="ans-btn" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">10个深蹲解锁答案</p><p class="ans" style="display:none">我抠门，她勤俭持家</p></div>
+<div class="s"><span class="v main">猜新娘</span><span class="sub">新郎指出哪个是你老婆</span></div>
+<div class="s"><div style="display:flex;flex-direction:column;align-items:center"><span class="v main" style="font-size:min(18vw,20vh)">眼睛</span><div class="grid"><div></div><div></div><div></div><div></div><div></div><div></div></div></div></div>
+<div class="s"><div style="display:flex;flex-direction:column;align-items:center"><span class="v main" style="font-size:min(18vw,20vh)">小拇指</span><div class="grid"><div></div><div></div><div></div><div></div><div></div><div></div></div></div></div>
+<div class="s"><div style="display:flex;flex-direction:column;align-items:center"><span class="v main" style="font-size:min(18vw,20vh)">耳朵</span><div class="grid"><div></div><div></div><div></div><div></div><div></div><div></div></div></div></div>
+<div class="s"><span class="v main">摆拍挑战</span><span class="sub">照着图片摆出来</span></div>
+<div class="s"><img class="pose-img" src="pose1.jpg"></div>
+<div class="s"><img class="pose-img" src="pose2.jpg"></div>
+<div class="s"><img class="pose-img" src="pose3.jpg"></div>
+<div class="s"><img class="pose-img" src="pose4.jpg"></div>
+<div class="s"><img class="pose-img" src="pose5.jpg"></div>
+<div class="s"><span class="v main">比划猜词</span><span class="sub">一人比划其他人猜</span></div>
+<div class="s" id="charades-game">
+<p id="ch-word" style="font-size:min(30vw,35vh);writing-mode:vertical-rl;text-orientation:upright"></p>
+<div id="ch-timer" style="position:absolute;top:4vh;right:4vw;font-size:min(8vw,6vh);color:#FFD700"></div>
+<button id="ch-skip" style="position:absolute;bottom:8vh;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.4);color:#fff;font-size:min(5vw,4vh);padding:12px 32px;border-radius:30px;cursor:pointer">跳过</button>
+</div>
+<div class="s"><span class="v main">反应力挑战</span><span class="sub">石头剪刀布反应版</span></div>
+<div class="s" id="reaction-game">
+<div id="rg-prompt" style="text-align:center">
+</div>
+</div>
+<div class="s"><span class="v main">找婚鞋</span><span class="sub">六十秒限时</span></div>
+<div class="s" id="timerSlide"><div id="timer-wrap"><svg id="timer-ring" viewBox="0 0 340 340"><circle class="bg" cx="170" cy="170" r="160"/><circle class="fg" id="timer-fg" cx="170" cy="170" r="160"/></svg><span id="timer">60</span></div></div>
+<div class="s gold" id="finale"><span class="v main" style="color:#CC0000">百年好合</span><span class="sub" style="color:rgba(204,0,0,.6)">永结同心</span></div>
+
+<nav class="dots" id="dots"></nav>
+
+<script>
+// Red envelope rain
+(function(){
+const rain=document.getElementById('rain');
+function createHongbao(){
+const el=document.createElement('div');
+el.className='hongbao';
+el.style.left=Math.random()*100+'%';
+const dur=3+Math.random()*4;
+el.style.animationDuration=dur+'s';
+el.style.animationDelay=(-Math.random()*dur)+'s';
+el.style.opacity=0.5+Math.random()*0.5;
+el.style.width=(28+Math.random()*16)+'px';
+el.style.height=(38+Math.random()*20)+'px';
+rain.appendChild(el);
+}
+for(let i=0;i<18;i++)createHongbao();
+})();
+
+const slides=document.querySelectorAll('.s'),dots=document.getElementById('dots');
+slides.forEach((_,i)=>{const d=document.createElement('span');dots.appendChild(d)});
+const dotEls=dots.querySelectorAll('span');
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=[...slides].indexOf(e.target);dotEls.forEach((d,j)=>d.classList.toggle('active',j===i))}})},{threshold:.6});
+slides.forEach(s=>obs.observe(s));
+
+// Reaction game - auto start when visible
+const rgSlide=document.getElementById('reaction-game');
+const rgPrompt=document.getElementById('rg-prompt');
+const rgGestures=['✊','✌️','✋'];
+const rgResults=['赢！','输！'];
+let rgRunning=false,rgTimeout=null;
+function rgNext(){
+  const g=rgGestures[Math.floor(Math.random()*3)];
+  const r=rgResults[Math.floor(Math.random()*2)];
+  rgPrompt.innerHTML='<p style="font-size:min(50vw,45vh)">'+g+'</p>';
+  rgTimeout=setTimeout(()=>{
+    if(!rgRunning)return;
+    rgPrompt.innerHTML='<p style="font-size:min(50vw,45vh)">'+g+'</p><p style="font-size:min(22vw,20vh);color:#FFD700">'+r+'</p><svg style="position:absolute;top:5vh;right:5vw;width:50px;height:50px" viewBox="0 0 50 50"><circle cx="25" cy="25" r="22" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="3"/><circle cx="25" cy="25" r="22" fill="none" stroke="#FFD700" stroke-width="3" stroke-dasharray="138" stroke-dashoffset="0" style="animation:rg-countdown 3s linear forwards;transform:rotate(-90deg);transform-origin:center"/></svg>';
+    rgTimeout=setTimeout(()=>{if(rgRunning)rgNext();},3000);
+  },1000);
+}
+const rgObs=new IntersectionObserver(es=>{
+  if(es[0].isIntersecting&&!rgRunning){rgRunning=true;rgNext();}
+  if(!es[0].isIntersecting&&rgRunning){rgRunning=false;clearTimeout(rgTimeout);rgPrompt.innerHTML='';}
+},{threshold:.6});
+rgObs.observe(rgSlide);
+
+// Charades game
+const chAllWords=['婚纱','公主抱','撒狗粮','火锅','比心','交杯酒','广场舞','自拍','吃醋','捧花','开心','生气','打呼噜','吃土','光头','舞龙','夸张','拍马屁','撒娇','偶像剧','倒贴','起床气','打喷嚏','水晶指甲','口红','撑伞','惊喜','火车','飞机','大象','兔子','台风','拥抱','跪下','吃面','游泳','骑马','吃西瓜','照镜子','弹吉他','拉小提琴','加班','失眠','购物','发呆','打网球','蹦迪','做梦','碰杯','耍赖'];
+const chSlide=document.getElementById('charades-game');
+const chWord=document.getElementById('ch-word');
+const chTimerEl=document.getElementById('ch-timer');
+const chSkip=document.getElementById('ch-skip');
+let chIdx=0,chTime=0,chIv=null,chActive=false;
+function chShuffle(){chWords=[...chAllWords].sort(()=>Math.random()-0.5);}
+let chWords=[];
+function chShow(){
+  if(chIdx>=chWords.length){chShuffle();chIdx=0;}
+  chWord.textContent=chWords[chIdx];
+}
+function chStart(){
+  chShuffle();chIdx=0;chTime=60;chActive=true;chSkip.style.display='';
+  chShow();
+  chIv=setInterval(()=>{
+    chTime--;
+    chTimerEl.textContent=chTime+'s';
+    if(chTime<=0){clearInterval(chIv);chWord.textContent='时间到';chTimerEl.textContent='';chSkip.style.display='none';}
+  },1000);
+  chTimerEl.textContent=chTime+'s';
+}
+function chStop(){chActive=false;clearInterval(chIv);}
+chSkip.onclick=(e)=>{e.stopPropagation();if(chActive){chIdx++;chShow();}}
+const chObs=new IntersectionObserver(es=>{
+  if(es[0].isIntersecting&&!chActive)chStart();
+  if(!es[0].isIntersecting&&chActive)chStop();
+},{threshold:.6});
+chObs.observe(chSlide);
+
+const timerWrap=document.getElementById('timer-wrap');
+const timer=document.getElementById('timer');
+const timerFg=document.getElementById('timer-fg');
+const circumference=2*Math.PI*160;
+timerFg.style.strokeDasharray=circumference;
+let t=60,running=false,iv;
+timerWrap.onclick=()=>{
+  if(running)return;
+  running=true;
+  iv=setInterval(()=>{
+    t--;
+    timer.textContent=t;
+    timerFg.style.strokeDashoffset=circumference*(1-t/60);
+    if(t<=10){timer.classList.add('big');timerFg.style.stroke='#FF4444'}
+    if(t<=0){clearInterval(iv);timer.textContent='时间到';timer.style.fontSize='min(15vw,14vh)'}
+  },1000);
+};
+
+// Finale hearts animation
+const finale=document.getElementById('finale');
+const hearts=['❤','♥','♡'];
+for(let i=0;i<20;i++){
+  const h=document.createElement('span');
+  h.className='heart';
+  h.textContent=hearts[i%3];
+  h.style.left=Math.random()*100+'%';
+  h.style.animationDuration=(3+Math.random()*3)+'s';
+  h.style.animationDelay=(-Math.random()*4)+'s';
+  h.style.fontSize=(16+Math.random()*20)+'px';
+  finale.appendChild(h);
+}
+for(let i=0;i<15;i++){
+  const s=document.createElement('span');
+  s.className='sparkle';
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*100+'%';
+  s.style.animationDelay=Math.random()*2+'s';
+  finale.appendChild(s);
+}
+</script>
+</body>
+</html>
