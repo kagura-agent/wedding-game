@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="婚礼闯关">
+<meta name="mobile-web-app-capable" content="yes">
 <title>婚礼闯关</title>
 <meta property="og:title" content="婚礼闯关">
 <meta property="og:description" content="新郎闯关挑战！红包雨、答题、猜新娘、摆pose、比划猜词、找婚鞋">
@@ -28,12 +32,25 @@ body{font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans S
 #finale .heart{position:absolute;bottom:-20px;font-size:24px;color:#CC0000;animation:float-up 4s ease-out infinite;pointer-events:none}
 #finale .sparkle{position:absolute;width:6px;height:6px;background:#fff;border-radius:50%;animation:sparkle 1.5s ease-in-out infinite;pointer-events:none}
 @keyframes rg-countdown{from{stroke-dashoffset:0}to{stroke-dashoffset:138}}
+@keyframes pulse-glow{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.15);opacity:1}}
 .v{writing-mode:vertical-rl;text-orientation:upright;line-height:1}
 .main{font-size:min(30vw,35vh)}
 .sub{font-size:min(6vw,5vh);position:absolute;left:10vw;color:rgba(255,255,255,.7);writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.3em}
 .q{font-size:min(18vw,15vh);text-align:center;padding:0 5vw;line-height:1.3}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:70vw;max-width:400px;margin-top:3vh}
-.grid div{aspect-ratio:1;background:rgba(255,255,255,.15);border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:96vw;height:90vh;padding:2vh 2vw}
+.grid div{overflow:hidden;border-radius:4px}
+.grid img{width:100%;height:100%;object-fit:cover}
+.grid2{grid-template-columns:repeat(2,1fr);width:80vw;height:auto;padding:2vh 10vw}
+.grid2 div{aspect-ratio:1}
+.heart{grid-template-columns:repeat(4,1fr);width:90vw;height:auto;padding:5vh 5vw}
+.heart div{aspect-ratio:1;background:url('skin.jpg') center/cover}
+.eyelist{display:flex;flex-direction:column;gap:4px;width:96vw;height:94vh;padding:1vh 2vw}
+.eyelist div{flex:1;overflow:hidden;border-radius:4px}
+.eyelist img{width:100%;height:100%;object-fit:cover}
+.eyeslide{padding:0}
+.earlist{display:flex;flex-direction:row;flex-wrap:nowrap;gap:4px;justify-content:center;align-items:center;width:96vw;padding:2vh 2vw}
+.earlist div{overflow:hidden;border-radius:4px}
+.earlist img{display:block;max-height:90vh;max-width:15vw;object-fit:contain}
 .pose-img{width:100%;height:100%;object-fit:contain}
 .ans-btn{position:absolute;bottom:12vh;font-size:min(4vw,3vh);opacity:.5;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:2px}
 .ans{position:absolute;bottom:12vh;font-size:min(5vw,4vh);color:#FFD700;text-align:center;width:80%;left:10%}
@@ -55,6 +72,7 @@ body{font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans S
 .hongbao::after{content:'';position:absolute;top:8px;left:50%;transform:translateX(-50%);width:14px;height:6px;background:#AA0000;border-radius:0 0 3px 3px}
 @keyframes fall{0%{top:-60px}100%{top:calc(100vh - 48px)}}
 @media (orientation:landscape){
+.s{flex-direction:column}
 .v{writing-mode:horizontal-tb;text-orientation:mixed}
 .main{font-size:min(20vw,40vh)}
 .sub{font-size:min(4vw,5vh);position:static;writing-mode:horizontal-tb;text-orientation:mixed;margin-top:2vh;letter-spacing:.1em}
@@ -64,9 +82,24 @@ body{font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans S
 #timer{font-size:min(20vw,40vh)}
 #timer.big{font-size:min(28vw,50vh)}
 }
+@media (min-width:768px){
+.main{font-size:min(25vw,35vh)}
+.sub{font-size:min(5vw,6vh)}
+.q{font-size:min(10vw,18vh)}
+.ans{font-size:min(6vw,8vh)!important}
+.ans-btn{font-size:min(4vw,5vh)!important}
+#ch-word{font-size:min(25vw,35vh)!important}
+#timer{font-size:min(25vw,35vh)}
+}
 </style>
 </head>
 <body>
+<div class="s" id="cover" style="flex-direction:column;overflow:hidden">
+<div style="position:absolute;width:min(60vw,50vh);height:min(60vw,50vh);border-radius:50%;background:radial-gradient(circle,rgba(255,215,0,.3) 0%,transparent 70%);animation:pulse-glow 2s ease-in-out infinite"></div>
+<p style="font-size:min(45vw,40vh);writing-mode:horizontal-tb;text-shadow:0 0 40px rgba(255,215,0,.5);z-index:1">囍</p>
+<p style="font-size:min(7vw,6vh);color:#FFD700;margin-top:3vh;writing-mode:horizontal-tb;letter-spacing:.5em;z-index:1">婚礼闯关</p>
+<p style="font-size:min(3.5vw,3vh);opacity:.4;position:absolute;bottom:6vh;writing-mode:horizontal-tb;z-index:1">↓ 上滑开始</p>
+</div>
 
 <div class="s" id="hongbao-slide"><span class="v main">红包雨</span><span class="sub">不管多少不管大小只看诚意</span><div class="hongbao-rain" id="rain"></div></div>
 <div class="s"><span class="v main">新郎答题</span><span class="sub">答错深蹲十个</span></div>
@@ -78,9 +111,20 @@ body{font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans S
 <div class="s"><p class="q">新娘一顿能吃几碗饭？</p><p class="ans-btn" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">10个深蹲解锁答案</p><p class="ans" style="display:none">吃多少都是小半碗 剩下都是我的</p></div>
 <div class="s"><p class="q">你俩谁更抠门？</p><p class="ans-btn" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">10个深蹲解锁答案</p><p class="ans" style="display:none">我抠门，她勤俭持家</p></div>
 <div class="s"><span class="v main">猜新娘</span><span class="sub">新郎指出哪个是你老婆</span></div>
-<div class="s"><div style="display:flex;flex-direction:column;align-items:center"><span class="v main" style="font-size:min(18vw,20vh)">眼睛</span><div class="grid"><div></div><div></div><div></div><div></div><div></div><div></div></div></div></div>
-<div class="s"><div style="display:flex;flex-direction:column;align-items:center"><span class="v main" style="font-size:min(18vw,20vh)">小拇指</span><div class="grid"><div></div><div></div><div></div><div></div><div></div><div></div></div></div></div>
-<div class="s"><div style="display:flex;flex-direction:column;align-items:center"><span class="v main" style="font-size:min(18vw,20vh)">耳朵</span><div class="grid"><div></div><div></div><div></div><div></div><div></div><div></div></div></div></div>
+<div class="s eyeslide"><div class="eyelist">
+<div><img src="eye4.jpg"></div>
+<div><img src="eye2.jpg"></div>
+<div><img src="eye6.jpg"></div>
+<div><img src="eye1.jpg"></div>
+<div><img src="eye5.jpg"></div>
+<div><img src="eye3.jpg"></div>
+</div></div>
+<div class="s"><div class="grid heart">
+<div><img src="finger3.jpg"></div><div><img src="finger1.jpg"></div><div><img src="finger2.jpg"></div><div><img src="finger4.jpg"></div>
+<div><img src="finger5.jpg"></div><div></div><div></div><div><img src="finger6.jpg"></div>
+<div></div><div><img src="finger5.jpg"></div><div><img src="finger6.jpg"></div><div></div>
+</div></div>
+<div class="s"><div class="earlist"><div><img src="ear1.jpg"></div><div><img src="ear2.jpg"></div><div><img src="ear3.jpg"></div><div><img src="ear4.jpg"></div><div><img src="ear5.jpg"></div><div><img src="ear6.jpg"></div></div></div>
 <div class="s"><span class="v main">摆拍挑战</span><span class="sub">照着图片摆出来</span></div>
 <div class="s"><img class="pose-img" src="pose1.jpg"></div>
 <div class="s"><img class="pose-img" src="pose2.jpg"></div>
@@ -94,6 +138,11 @@ body{font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans S
 <button id="ch-skip" style="position:absolute;bottom:8vh;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.4);color:#fff;font-size:min(5vw,4vh);padding:12px 32px;border-radius:30px;cursor:pointer">跳过</button>
 </div>
 <div class="s"><span class="v main">反应力挑战</span><span class="sub">石头剪刀布反应版</span></div>
+<div class="s" style="padding:4vh 6vw;writing-mode:horizontal-tb;flex-direction:column;overflow:hidden">
+<p style="font-size:min(12vw,10vh);font-weight:bold;margin-bottom:2vh">规则</p>
+<p style="font-size:min(5.5vw,5vh);line-height:1.6;opacity:.9">屏幕出现手势 + 要求<br><br>例如：✊ + 赢！ → 你要出 ✂️<br><br>反应慢或出错 = 深蹲！<br>每题 3 秒自动切换</p>
+<p style="font-size:min(4vw,3vh);opacity:.5;position:absolute;bottom:4vh">↓ 下滑开始</p>
+</div>
 <div class="s" id="reaction-game">
 <div id="rg-prompt" style="text-align:center">
 </div>
@@ -138,11 +187,15 @@ let rgRunning=false,rgTimeout=null;
 function rgNext(){
   const g=rgGestures[Math.floor(Math.random()*3)];
   const r=rgResults[Math.floor(Math.random()*2)];
-  rgPrompt.innerHTML='<p style="font-size:min(50vw,45vh)">'+g+'</p>';
-  rgTimeout=setTimeout(()=>{
-    if(!rgRunning)return;
-    rgPrompt.innerHTML='<p style="font-size:min(50vw,45vh)">'+g+'</p><p style="font-size:min(22vw,20vh);color:#FFD700">'+r+'</p><svg style="position:absolute;top:5vh;right:5vw;width:50px;height:50px" viewBox="0 0 50 50"><circle cx="25" cy="25" r="22" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="3"/><circle cx="25" cy="25" r="22" fill="none" stroke="#FFD700" stroke-width="3" stroke-dasharray="138" stroke-dashoffset="0" style="animation:rg-countdown 3s linear forwards;transform:rotate(-90deg);transform-origin:center"/></svg>';
-    rgTimeout=setTimeout(()=>{if(rgRunning)rgNext();},3000);
+  let count=3;
+  rgPrompt.innerHTML='<p id="rg-gesture" style="font-size:min(50vw,45vh)">'+g+'</p><p id="rg-req" style="font-size:min(22vw,20vh);color:#FFD700;opacity:0">'+r+'</p><div style="position:absolute;top:5vh;right:5vw;width:60px;height:60px"><svg style="width:60px;height:60px" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="3"/><circle cx="30" cy="30" r="26" fill="none" stroke="#FFD700" stroke-width="3" stroke-dasharray="163" stroke-dashoffset="0" style="animation:rg-countdown 3s linear forwards;transform:rotate(-90deg);transform-origin:center"/></svg><span id="rg-sec" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:24px;color:#FFD700;font-weight:bold">3</span></div>';
+  const iv=setInterval(()=>{
+    if(!rgRunning){clearInterval(iv);return;}
+    count--;
+    const el=document.getElementById('rg-sec');
+    if(el)el.textContent=count;
+    if(count===2){const req=document.getElementById('rg-req');if(req)req.style.opacity='1';}
+    if(count<=0){clearInterval(iv);if(rgRunning)rgNext();}
   },1000);
 }
 const rgObs=new IntersectionObserver(es=>{
